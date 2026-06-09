@@ -57,7 +57,7 @@ export const CERTS: Cert[] = [
     description:
       'Required for any work in homes built before 1978 — roughly half of Kenosha-area homes qualify. Wisconsin runs its own program via the Dept of Health Services, not the EPA directly. Critical: online training is not accepted in Wisconsin under any circumstances. Includes exam ($50) and certification fee ($125).',
     provider: 'WI Dept of Health Services — find approved trainers list',
-    link: 'https://www.dhs.wisconsin.gov/lead/renovate.htm',
+    link: 'https://www.dhs.wisconsin.gov/regulations/lead/renovator.htm',
     renewalNote: 'Renews every 3 years (in-person refresher)',
   },
   {
@@ -290,7 +290,7 @@ export const RESOURCES: Resource[] = [
   { category: 'Licensing — DCQ', name: 'WI Contractors Institute', desc: '$99 DSPS-approved 12-hour DCQ course, online self-paced', url: 'https://wicontractorinstitute.com/state-requirements/dwelling-contractor/' },
   { category: 'Licensing — DCQ (Alt)', name: 'RocketCert — WI DCQ', desc: 'Alternative DSPS-approved provider for the qualifier course', url: 'https://rocketcert.com/construction/wisconsin/dwelling-contractor-license' },
   { category: 'Licensing — DSPS', name: 'Wisconsin DSPS', desc: 'Official state portal — Dwelling Contractor Qualifier application', url: 'https://dsps.wi.gov' },
-  { category: 'Lead Safety', name: 'WI Lead Renovator (DHS)', desc: 'Find approved in-person trainers near Kenosha — Wisconsin runs its own program', url: 'https://www.dhs.wisconsin.gov/lead/renovate.htm' },
+  { category: 'Lead Safety', name: 'WI Lead Renovator (DHS)', desc: 'Find approved in-person trainers near Kenosha — Wisconsin runs its own program', url: 'https://www.dhs.wisconsin.gov/regulations/lead/renovator.htm' },
   { category: 'Construction Safety', name: 'OSHA 10-Hour Online', desc: 'Online, ~$59, official DOL card mailed within 2 weeks', url: 'https://www.oshaoutreachcourses.com/osha-10-hour-construction' },
   { category: 'Senior Safety', name: 'Age Safe America', desc: 'SHSS certification (~$197) + Grab Bar Installation specialty course (~$47)', url: 'https://agesafeamerica.com/certifications/' },
   { category: 'First Aid', name: 'American Red Cross', desc: 'Heartsaver CPR/First Aid — find in-person classes near Kenosha, WI', url: 'https://www.redcross.org/take-a-class' },
@@ -314,6 +314,69 @@ export const TIER_LABEL: Record<PhaseTier, string> = {
   advanced: 'Advanced',
   gateway: 'Gateway',
 }
+
+export interface Milestone {
+  id: string
+  label: string
+  sub: string
+  blurb: string
+  phaseIds: string[]
+  tier: PhaseTier
+}
+
+export const MILESTONES: Milestone[] = [
+  {
+    id: 'job-ready',
+    label: 'Job-Ready',
+    sub: 'Weeks 1–4',
+    blurb: 'Required licensing in hand. Can run basic jobs with dad on site.',
+    phaseIds: ['phase-1', 'phase-2'],
+    tier: 'required',
+  },
+  {
+    id: 'advanced',
+    label: 'Advanced',
+    sub: 'Months 2–6',
+    blurb: 'Specialty certs + Gateway trade skills. Running jobs solo.',
+    phaseIds: ['phase-3', 'phase-4'],
+    tier: 'recommended',
+  },
+  {
+    id: 'continued',
+    label: 'Continued',
+    sub: 'Month 6+',
+    blurb: 'CAPS designation, deeper specialization, and renewals.',
+    phaseIds: ['phase-5'],
+    tier: 'advanced',
+  },
+]
+
+export interface EnrollStep {
+  title: string
+  body: string
+  link?: { label: string; url: string }
+}
+
+export const GATEWAY_ENROLL_STEPS: EnrollStep[] = [
+  {
+    title: 'Apply to Gateway',
+    body: 'One-time online application — takes about 15 minutes. Pick "Building Trades — Carpentry" as the program of interest. There\'s no entrance exam for technical diploma programs.',
+    link: { label: 'gtc.edu', url: 'https://www.gtc.edu' },
+  },
+  {
+    title: 'Meet with an academic advisor',
+    body: 'Free, about 30 minutes — in person at the Kenosha campus or virtual. They confirm which sections fit your job-site schedule and walk through the 529 billing process. Mention 529 funds up front.',
+    link: { label: 'Find advising on gtc.edu', url: 'https://www.gtc.edu' },
+  },
+  {
+    title: 'Register for each course by course number',
+    body: 'Use the four course numbers above (475-308, 475-306, 475-310, 475-311). Start with 475-308 (Fundamentals of Wood Construction). Register one or two per semester so job-site work continues in parallel.',
+  },
+  {
+    title: 'Pay tuition with 529 funds',
+    body: "Call your 529 plan administrator before paying out-of-pocket. Gateway is an accredited public institution — tuition and required fees qualify. Most plans pay the school directly so you don't have to front the money and reimburse.",
+  },
+]
 
 export function totalTaskCount(): number {
   return PHASES.reduce((sum, phase) => sum + phase.tasks.length, 0)

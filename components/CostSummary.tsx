@@ -39,8 +39,7 @@ const CARDS: Card[] = [
 
 export function CostSummary() {
   return (
-    <div className="relative max-w-[1100px] mx-auto px-6 -mt-20 z-10">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {CARDS.map((card, i) => (
           <motion.div
             key={card.label}
@@ -59,7 +58,6 @@ export function CostSummary() {
             <p className="text-xs text-stone-400 mt-2 leading-snug">{card.sub}</p>
           </motion.div>
         ))}
-      </div>
     </div>
   )
 }

@@ -1,5 +1,5 @@
-import { ExternalLink, GraduationCap } from 'lucide-react'
-import { GATEWAY_COURSES } from '@/lib/data'
+import { ExternalLink, GraduationCap, ChevronDown, ListChecks } from 'lucide-react'
+import { GATEWAY_COURSES, GATEWAY_ENROLL_STEPS } from '@/lib/data'
 
 export function GatewaySection() {
   return (
@@ -67,6 +67,54 @@ export function GatewaySection() {
             ))}
           </div>
 
+          <details className="group mt-5 rounded-xl border border-stone-200 bg-stone-50 overflow-hidden">
+            <summary className="flex items-center justify-between gap-3 px-4 py-3.5 cursor-pointer list-none hover:bg-stone-100 transition-colors">
+              <span className="flex items-center gap-2.5">
+                <span className="h-7 w-7 rounded-md bg-white border border-stone-200 flex items-center justify-center">
+                  <ListChecks className="h-4 w-4 text-stone-600" aria-hidden />
+                </span>
+                <span className="text-sm font-bold text-stone-900">
+                  How to enroll — step by step
+                </span>
+              </span>
+              <ChevronDown
+                className="h-4 w-4 text-stone-400 transition-transform group-open:rotate-180"
+                aria-hidden
+              />
+            </summary>
+            <ol className="px-4 pb-4 pt-1 space-y-3">
+              {GATEWAY_ENROLL_STEPS.map((step, i) => (
+                <li
+                  key={i}
+                  className="flex gap-3 rounded-lg bg-white border border-stone-200 p-3"
+                >
+                  <span className="h-6 w-6 shrink-0 rounded-full bg-emerald-100 text-emerald-700 font-mono font-bold text-xs flex items-center justify-center">
+                    {i + 1}
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-bold text-stone-900 text-sm leading-snug">
+                      {step.title}
+                    </p>
+                    <p className="text-xs text-stone-500 mt-1 leading-relaxed">
+                      {step.body}
+                    </p>
+                    {step.link && (
+                      <a
+                        href={step.link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline"
+                      >
+                        {step.link.label}
+                        <ExternalLink className="h-3 w-3" aria-hidden />
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </details>
+
           <div className="mt-5 rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-emerald-800 leading-relaxed">
               <span className="font-bold">529 funds qualify here.</span>{' '}
@@ -80,7 +128,7 @@ export function GatewaySection() {
               rel="noopener noreferrer"
               className="shrink-0 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 bg-white border border-emerald-200 px-3 py-1.5 rounded-lg hover:bg-emerald-100 transition-colors"
             >
-              gtc.edu
+              gtc.edu/carpentry
               <ExternalLink className="h-3 w-3" aria-hidden />
             </a>
           </div>

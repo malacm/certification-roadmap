@@ -1,4 +1,4 @@
-import { PHASES, TIER_COLORS } from '@/lib/data'
+import { MILESTONES, PHASES, TIER_COLORS, type Milestone } from '@/lib/data'
 import { SectionHeader } from './SectionHeader'
 
 export function PhaseTimeline() {
@@ -6,59 +6,62 @@ export function PhaseTimeline() {
     <div>
       <SectionHeader
         eyebrow="The Path"
-        title="Five Phases, ~6 Months"
-        description="Required certs gate the first two phases. Recommended and Gateway work runs alongside live job site shadowing. Advanced credentials come once you're running jobs solo."
+        title="Three Milestones to Solo"
+        description="Don't think about this as a 6-month sprint. Think in milestones — first you're job-ready, then advanced, then you keep stacking specialty credentials as you grow."
       />
 
-      <div className="hidden md:block">
-        <div className="relative">
-          <div className="absolute top-5 left-[5%] right-[5%] h-[2px] bg-stone-200" />
-          <ol className="relative grid grid-cols-5 gap-2">
-            {PHASES.map((phase) => {
-              const colors = TIER_COLORS[phase.tier]
-              return (
-                <li key={phase.id} className="flex flex-col items-center text-center">
-                  <div
-                    className={`relative z-10 h-10 w-10 rounded-full ${colors.solid} text-white font-bold flex items-center justify-center ring-4 ring-stone-50`}
-                  >
-                    {phase.number}
-                  </div>
-                  <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-stone-400">
-                    {phase.timeframe}
-                  </p>
-                  <p className="mt-1 text-sm font-bold text-stone-900 leading-tight px-1">
-                    {phase.title}
-                  </p>
-                </li>
-              )
-            })}
-          </ol>
-        </div>
+      <div className="hidden md:grid grid-cols-[2fr_2fr_1fr] gap-3">
+        {MILESTONES.map((m, i) => (
+          <MilestoneCard key={m.id} milestone={m} number={i + 1} />
+        ))}
       </div>
 
-      <ol className="md:hidden relative space-y-5 pl-2">
-        <div className="absolute left-7 top-3 bottom-3 w-[2px] bg-stone-200" />
-        {PHASES.map((phase) => {
-          const colors = TIER_COLORS[phase.tier]
+      <ol className="md:hidden space-y-4">
+        {MILESTONES.map((m, i) => (
+          <li key={m.id}>
+            <MilestoneCard milestone={m} number={i + 1} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+function MilestoneCard({ milestone, number }: { milestone: Milestone; number: number }) {
+  const colors = TIER_COLORS[milestone.tier]
+  const phases = PHASES.filter((p) => milestone.phaseIds.includes(p.id))
+
+  return (
+    <div className={`relative rounded-2xl ${colors.bg} border ${colors.ring} ring-1 ${colors.ring} p-4 flex flex-col`}>
+      <p className={`text-[10px] font-bold uppercase tracking-widest ${colors.text} mb-1`}>
+        Milestone {number}
+        <span className="opacity-60"> · {milestone.sub}</span>
+      </p>
+      <p className={`text-lg font-bold ${colors.text} tracking-tight leading-none`}>
+        {milestone.label}
+      </p>
+      <p className="text-xs text-stone-600 mt-1.5 leading-snug">{milestone.blurb}</p>
+
+      <div className="mt-4 pt-4 border-t border-white/60 grid grid-flow-col auto-cols-fr gap-2">
+        {phases.map((p) => {
+          const pColors = TIER_COLORS[p.tier]
           return (
-            <li key={phase.id} className="relative flex items-start gap-4">
+            <div key={p.id} className="flex flex-col items-center text-center">
               <div
-                className={`relative z-10 h-10 w-10 shrink-0 rounded-full ${colors.solid} text-white font-bold flex items-center justify-center ring-4 ring-stone-50`}
+                className={`h-9 w-9 rounded-full ${pColors.solid} text-white font-bold flex items-center justify-center ring-2 ring-white`}
               >
-                {phase.number}
+                {p.number}
               </div>
-              <div className="pt-1">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400">
-                  {phase.timeframe}
-                </p>
-                <p className="text-sm font-bold text-stone-900 leading-tight mt-0.5">
-                  {phase.title}
-                </p>
-              </div>
-            </li>
+              <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-stone-500">
+                {p.timeframe}
+              </p>
+              <p className="mt-0.5 text-xs font-bold text-stone-900 leading-tight px-1">
+                {p.title}
+              </p>
+            </div>
           )
         })}
-      </ol>
+      </div>
     </div>
   )
 }

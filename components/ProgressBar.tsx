@@ -1,10 +1,12 @@
 'use client'
 
-import { useProgress } from '@/lib/progress'
+import { useActiveScopeCounts } from '@/lib/progress'
+import { useTab } from '@/lib/tab'
 
 export function ProgressBar() {
-  const { completedCount, totalCount, hydrated } = useProgress()
-  const pct = hydrated && totalCount > 0 ? (completedCount / totalCount) * 100 : 0
+  const { tab } = useTab()
+  const { done, total, hydrated } = useActiveScopeCounts(tab)
+  const pct = hydrated && total > 0 ? (done / total) * 100 : 0
 
   return (
     <div className="fixed top-0 inset-x-0 z-50 h-[3px] bg-stone-200/60">
@@ -15,7 +17,7 @@ export function ProgressBar() {
         aria-valuenow={Math.round(pct)}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-label="Training roadmap progress"
+        aria-label={`${tab === 'dad' ? "Dad's handoff" : "Mateo's training"} progress`}
       />
     </div>
   )

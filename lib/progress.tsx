@@ -9,17 +9,24 @@ import {
   useState,
 } from 'react'
 import { PHASES, totalTaskCount, taskId } from './data'
+import { DAD_PHASES, totalDadTaskCount, dadTaskId } from './data-dad'
 
 const STORAGE_KEY = 'trublue-roadmap-v1'
+
+interface ScopeCounts {
+  done: number
+  total: number
+}
 
 interface ProgressState {
   done: Record<string, boolean>
   toggle: (id: string) => void
   isDone: (id: string) => boolean
-  completedCount: number
-  totalCount: number
+  mateoCounts: ScopeCounts
+  dadCounts: ScopeCounts
   hydrated: boolean
-  phaseCompletion: (phaseId: string) => { done: number; total: number }
+  phaseCompletion: (phaseId: string) => ScopeCounts
+  dadPhaseCompletion: (phaseId: string) => ScopeCounts
 }
 
 const ProgressContext = createContext<ProgressState | null>(null)
@@ -33,12 +40,10 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       const raw = localStorage.getItem(STORAGE_KEY)
       if (raw) {
         const parsed = JSON.parse(raw)
-        if (parsed && typeof parsed === 'object') {
-          setDone(parsed)
-        }
+        if (parsed && typeof parsed === 'object') setDone(parsed)
       }
     } catch {
-      // ignore corrupted storage
+      // ignore
     }
     setHydrated(true)
   }, [])
@@ -48,7 +53,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(done))
     } catch {
-      // quota exceeded or storage unavailable — silent
+      // ignore
     }
   }, [done, hydrated])
 
@@ -64,7 +69,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const isDone = useCallback((id: string) => Boolean(done[id]), [done])
 
   const phaseCompletion = useCallback(
-    (phaseId: string) => {
+    (phaseId: string): ScopeCounts => {
       const phase = PHASES.find((p) => p.id === phaseId)
       if (!phase) return { done: 0, total: 0 }
       const total = phase.tasks.length
@@ -77,17 +82,39 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     [done],
   )
 
-  const completedCount = useMemo(() => {
-    let count = 0
+  const dadPhaseCompletion = useCallback(
+    (phaseId: string): ScopeCounts => {
+      const phase = DAD_PHASES.find((p) => p.id === phaseId)
+      if (!phase) return { done: 0, total: 0 }
+      const total = phase.tasks.length
+      const doneCount = phase.tasks.reduce(
+        (acc, _, i) => acc + (done[dadTaskId(phaseId, i)] ? 1 : 0),
+        0,
+      )
+      return { done: doneCount, total }
+    },
+    [done],
+  )
+
+  const mateoCounts = useMemo<ScopeCounts>(() => {
+    let d = 0
     for (const phase of PHASES) {
       for (let i = 0; i < phase.tasks.length; i++) {
-        if (done[taskId(phase.id, i)]) count++
+        if (done[taskId(phase.id, i)]) d++
       }
     }
-    return count
+    return { done: d, total: totalTaskCount() }
   }, [done])
 
-  const totalCount = totalTaskCount()
+  const dadCounts = useMemo<ScopeCounts>(() => {
+    let d = 0
+    for (const phase of DAD_PHASES) {
+      for (let i = 0; i < phase.tasks.length; i++) {
+        if (done[dadTaskId(phase.id, i)]) d++
+      }
+    }
+    return { done: d, total: totalDadTaskCount() }
+  }, [done])
 
   return (
     <ProgressContext.Provider
@@ -95,10 +122,11 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         done,
         toggle,
         isDone,
-        completedCount,
-        totalCount,
+        mateoCounts,
+        dadCounts,
         hydrated,
         phaseCompletion,
+        dadPhaseCompletion,
       }}
     >
       {children}
@@ -108,8 +136,14 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
 
 export function useProgress() {
   const ctx = useContext(ProgressContext)
-  if (!ctx) {
-    throw new Error('useProgress must be used inside ProgressProvider')
-  }
+  if (!ctx) throw new Error('useProgress must be used inside ProgressProvider')
   return ctx
+}
+
+export function useActiveScopeCounts(
+  scope: 'mateo' | 'dad',
+): ScopeCounts & { hydrated: boolean } {
+  const { mateoCounts, dadCounts, hydrated } = useProgress()
+  const c = scope === 'dad' ? dadCounts : mateoCounts
+  return { ...c, hydrated }
 }
