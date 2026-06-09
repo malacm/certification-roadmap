@@ -7,7 +7,7 @@ const COPY = {
   mateo: {
     eyebrow: "TruBlue of Kenosha · Mateo's Track",
     title: ['Job Site Manager', 'Training Roadmap'],
-    sub: 'A 6-month path from shadowing dad on the truck to running the crew — every cert, course, and Wisconsin licensing detail in one place.',
+    sub: 'A 6-month path from shadowing dad on the job site to running them yourself — every cert, course, and Wisconsin licensing detail in one place.',
     pills: [
       'Wisconsin-specific',
       'Gateway Technical College, Kenosha',
@@ -18,7 +18,7 @@ const COPY = {
   dad: {
     eyebrow: "TruBlue of Kenosha · Owner Playbook",
     title: ['Step Back,', 'Build Up'],
-    sub: "A 6-month plan for putting Mateo in the lead on the truck so you can spend the time you've been losing to job hours on what actually grows TruBlue Kenosha — sales, networking, and bigger contracts. Not retiring. Scaling.",
+    sub: "A 6-month plan for putting Mateo in the lead on the job site so you can spend the time you've been losing to field hours on what actually grows TruBlue Kenosha — sales, networking, and bigger contracts. Not retiring. Scaling.",
     pills: [
       'Mateo runs the field',
       'You run the growth',

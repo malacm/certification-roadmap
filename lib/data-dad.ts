@@ -20,7 +20,7 @@ export const DAD_PHASES: DadPhase[] = [
       'Initiate the TruBlue background check for Mateo on day one — nothing else moves until this clears',
       'Add Mateo as a full-time employee on the LLC / business entity (required for him to hold the DCQ)',
       'Call the business liability insurance agent — add Mateo as a covered worker this week, not next month',
-      'Issue truck access, shop key, company phone number, and company email — symbolic but real',
+      'Set up a company phone number, a company email, and shop / supply access for Mateo — symbolic but real',
       'Add Mateo to the franchise CRM and scheduling system with full admin access',
       'Tell every client who calls in the first two weeks: "My son Mateo is taking the lead on the field — he\'ll be on every job from here"',
     ],
@@ -60,7 +60,7 @@ export const DAD_PHASES: DadPhase[] = [
   {
     id: 'dad-4',
     number: 4,
-    title: 'Step Back from the Truck',
+    title: 'Step Back from the Job Site',
     timeframe: 'Months 4–6',
     tier: 'recommended',
     tasks: [
@@ -112,7 +112,7 @@ export const ADVICE: AdviceCard[] = [
     id: 'advice-correct-in-private',
     category: 'Trust',
     title: "Don't correct him in front of clients. Ever.",
-    body: "Clients take their cue from you. If you correct Mateo on a job, they'll never fully trust him — and they'll call you instead for the next ten years. Save it for the truck ride home. If you can't help yourself, leave the site.",
+    body: "Clients take their cue from you. If you correct Mateo on a job, they'll never fully trust him — and they'll call you instead for the next ten years. Save it for the drive home. If you can't help yourself, leave the site.",
   },
   {
     id: 'advice-pricing-envelope',
@@ -130,7 +130,7 @@ export const ADVICE: AdviceCard[] = [
     id: 'advice-doing-to-growing',
     category: 'Boundaries',
     title: 'Your job changes from doing to growing. That\'s harder than it sounds.',
-    body: "You've spent twenty years measuring yourself by how much you got done in a day. That metric is gone. The new one has two parts: whether Mateo runs jobs you'd be proud of without you on them, and whether you booked the kind of work that won't fit on one truck. Both feel like doing nothing. Neither is.",
+    body: "You've spent twenty years measuring yourself by how much you got done in a day. That metric is gone. The new one has two parts: whether Mateo runs jobs you'd be proud of without you on them, and whether you booked the kind of work that's bigger than what the two of you can run alone. Both feel like doing nothing. Neither is.",
   },
   {
     id: 'advice-hand-videos',
@@ -148,7 +148,7 @@ export const ADVICE: AdviceCard[] = [
     id: 'advice-cold-call',
     category: 'Growth',
     title: 'Cold-calling feels worse than it goes.',
-    body: "Block two mornings a week, sit down, dial. Property managers, HOAs, senior living facilities, real estate agents. Twenty calls a week. On average: three pickups, one job. That's how the calendar fills past one truck.",
+    body: "Block two mornings a week, sit down, dial. Property managers, HOAs, senior living facilities, real estate agents. Twenty calls a week. On average: three pickups, one job. That's how the calendar fills past what you and Mateo can run on your own.",
   },
   {
     id: 'advice-stop-answering',
@@ -184,13 +184,13 @@ export const ADVICE: AdviceCard[] = [
     id: 'advice-bigger-contracts',
     category: 'Growth',
     title: "Your fastest growth isn't more hours — it's bigger contracts.",
-    body: "Single-call handyman jobs ceiling at one truck's worth of hours. Property managers, HOAs, and senior living facilities have ten of those a month, every month. One good handshake there is worth fifty cold leads.",
+    body: "Single-call handyman jobs ceiling at the hours you and Mateo have between you. Property managers, HOAs, and senior living facilities have ten of those a month, every month. One good handshake there is worth fifty cold leads.",
   },
   {
     id: 'advice-dont-undercut',
     category: 'Trust',
     title: 'Mateo running solo is what unlocks your growth. Don\'t undercut it.',
-    body: "Every hour you spend on a job he could have run is an hour you didn't spend selling. The math is unforgiving: he runs the trucks, you grow the book. Showing up \"just to help\" on his jobs is the most expensive habit you can keep.",
+    body: "Every hour you spend on a job he could have run is an hour you didn't spend selling. The math is unforgiving: he runs the jobs, you grow the book. Showing up \"just to help\" on his job sites is the most expensive habit you can keep.",
   },
 ]
 

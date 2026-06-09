@@ -24,7 +24,7 @@ export function DadIntro() {
         <p className="text-base text-stone-700 leading-relaxed">
           You built TruBlue Kenosha. You're not retiring, and you're not handing
           over the franchise — this is about making Mateo your second-in-command
-          on the truck so you can spend the time you've been losing to job
+          on the job site so you can spend the time you've been losing to field
           hours on what actually grows the business: sales calls, networking,
           bigger contracts, and the next service line you've been wanting to
           add.
@@ -32,8 +32,8 @@ export function DadIntro() {
         <p className="text-base text-stone-700 leading-relaxed">
           Both halves matter. Mateo can't lead jobs if you don't visibly back
           him in front of clients. And you can't grow the book if you're stuck
-          on every truck call. The plan below covers the practical handoff on
-          the truck phase-by-phase, and the harder unwritten parts in the
+          on every job. The plan below covers the practical handoff on the
+          job site phase-by-phase, and the harder unwritten parts in the
           advice column.
         </p>
         <div className="pt-3 border-t border-stone-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
